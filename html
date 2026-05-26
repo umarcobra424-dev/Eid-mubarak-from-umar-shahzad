@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Vibes Only | By Umar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            /* Fun, beautiful vibrant gradient */
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Animated background elements */
+        .bg-bubbles {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; overflow: hidden; pointer-events: none;
+        }
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: rise 10s infinite ease-in;
+        }
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-1000px) scale(1.5); opacity: 0; }
+        }
+
+        /* Glassmorphism Main Card */
+        .game-container {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            width: 90%;
+            max-width: 450px;
+            min-height: 520px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Level Transitions */
+        .level {
+            display: none;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        .level.active {
+            display: block;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h2 {
+            color: #4a4a4a;
+            font-weight: 800;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        p {
+            color: #555;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        /* LEVEL 1: Catch the Star */
+        .game-area {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        #star {
+            position: absolute;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: top 0.2s, left 0.2s;
+            user-select: none;
+            top: 40%; left: 40%;
+            filter: drop-shadow(0 0 10px #ffeb3b);
+        }
+
+        /* LEVEL 2: Spam Tap */
+        .tap-btn {
+            background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.4);
+            transition: transform 0.1s;
+            user-select: none;
+        }
+        .tap-btn:active {
+            transform: scale(0.9);
+        }
+        .progress-bar {
+            width: 100%; height: 15px; background: rgba(255,255,255,0.5);
+            border-radius: 10px; margin-top: 20px; overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%; width: 0%; background: #00f2fe;
+            transition: width 0.2s; border-radius: 10px;
+        }
+
+        /* LEVEL 3: Secret Key */
+        .input-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 15px;
+            border: 2px solid white;
+            background: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            outline: none;
+            text-align: center;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        .input-group input:focus {
+            border-color: #ff9a9e;
+            box-shadow: 0 0 15px rgba(255, 154, 158, 0.5);
+        }
+        .submit-btn {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 100%);
+            color: #4a4a4a;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 8px 15px rgba(255, 154, 158, 0.4);
+            transition: transform 0.2s;
+        }
+        .submit-btn:hover { transform: translateY(-2px); }
+        .error-msg {
+            color: #ff4757; font-weight: 600; margin-top: 10px; display: none;
+        }
+
+        /* LEVEL 4: Message Reveal */
+        .message-box {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 30px 22px;
+            border-radius: 20px;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: #333;
+            font-weight: 600;
+            border: 2px dashed #ff9a9e;
+            animation: float 3s ease-in-out infinite;
+            text-align: center;
+        }
+        .from-umar {
+            margin-top: 20px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #e84393;
+            letter-spacing: 1px;
+            display: block;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* CREDIT FOOTER */
+        .credit-footer {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            font-weight: 800;
+            color: rgba(74, 74, 74, 0.7);
+            text-transform: uppercase;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-bubbles" id="bubbles"></div>
+
+    <div class="game-container">
+        
+        <!-- LEVEL 1 -->
+        <div id="level1" class="level active">
+            <h2>Catch the Star! 🌟</h2>
+            <p>Tap the magic star 3 times to begin.</p>
+            <div class="game-area">
+                <div id="star" onclick="catchStar()">⭐</div>
+            </div>
+            <div style="font-weight:bold; color:#ff4757;">Caught: <span id="starCount">0</span>/3</div>
+        </div>
+
+        <!-- LEVEL 2 -->
+        <div id="level2" class="level">
+            <h2>Energy Charge! ⚡</h2>
+            <p>Spam the button 10 times quickly!</p>
+            <button class="tap-btn" id="tapBtn" onclick="tapSpam()">TAP ME! 👆</button>
+            <div class="progress-bar">
+                <div class="progress-fill" id="tapProgress"></div>
+            </div>
+            <div style="margin-top:10px; font-weight:bold; color:#4facfe;">Taps: <span id="tapCount">0</span>/10</div>
+        </div>
+
+        <!-- LEVEL 3 -->
+        <div id="level3" class="level">
+            <h2>Secret Vault 🗝️</h2>
+            <p>Enter your special name key below:</p>
+            <div class="input-group">
+                <input type="text" id="secretKey" placeholder="e.g. name123" autocomplete="off">
+                <button class="submit-btn" onclick="checkKey()">Unlock Message 🔓</button>
+                <div class="error-msg" id="errorMsg">Oops! Wrong key. Try again! 🙈</div>
+            </div>
+        </div>
+
+        <!-- LEVEL 4 -->
+        <div id="level4" class="level">
+            <h2>A Special Note 💌</h2>
+            <div class="message-box" id="finalMessage">
+            </div>
+        </div>
+
+        <div class="credit-footer">
+            Created by Umar Shahzad
+        </div>
+
+    </div>
+
+    <script>
+        // Generate Background Bubbles
+        const bubbleContainer = document.getElementById('bubbles');
+        for(let i = 0; i < 15; i++) {
+            let bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            bubble.style.width = Math.random() * 60 + 20 + 'px';
+            bubble.style.height = bubble.style.width;
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.animationDuration = Math.random() * 5 + 5 + 's';
+            bubble.style.animationDelay = Math.random() * 5 + 's';
+            bubbleContainer.appendChild(bubble);
+        }
+
+        // Level Transition Function
+        function nextLevel(current, next) {
+            document.getElementById('level' + current).classList.remove('active');
+            setTimeout(() => {
+                document.getElementById('level' + next).classList.add('active');
+            }, 300);
+        }
+
+        // --- LEVEL 1 LOGIC ---
+        let starsCaught = 0;
+        function moveStar() {
+            const star = document.getElementById('star');
+            const top = Math.random() * 75; 
+            const left = Math.random() * 80;
+            star.style.top = top + '%';
+            star.style.left = left + '%';
+        }
+
+        let starInterval = setInterval(moveStar, 900);
+
+        function catchStar() {
+            starsCaught++;
+            document.getElementById('starCount').innerText = starsCaught;
+            if(starsCaught >= 3) {
+                clearInterval(starInterval);
+                nextLevel(1, 2);
+            } else {
+                moveStar();
+            }
+        }
+
+        // --- LEVEL 2 LOGIC ---
+        let taps = 0;
+        function tapSpam() {
+            taps++;
+            document.getElementById('tapCount').innerText = taps;
+            document.getElementById('tapProgress').style.width = (taps * 10) + '%';
+            
+            if(taps >= 10) {
+                document.getElementById('tapBtn').disabled = true;
+                setTimeout(() => {
+                    nextLevel(2, 3);
+                }, 500);
+            }
+        }
+
+        // --- LEVEL 3 & 4 LOGIC (Deep & Loving Messages) ---
+        const messages = {
+            'sajjal7': "Sajjal! 🌟 Having a friend like you is a genuine blessing that I value more than words can say. Thank you for always bringing so much warmth, understanding, and pure light into my life. I hope you know how incredibly amazing you are. May your journey be filled with absolute happiness, massive success, and endless smiles! Always keep shining! ✨💖<span class='from-umar'>— From Umar ❤️</span>",
+            'eshall5': "Eshall! 🌸 You have this rare, beautiful energy that effortlessly makes the world a much better and brighter place. Your kindness and sweet nature mean truly a lot to me, and I'm deeply grateful for our bond. I pray that your life is always filled with unconditional joy, deep laughter, and beautiful moments that make your heart warm. You deserve the absolute best in life! 🦋💫<span class='from-umar'>— From Umar ❤️</span>",
+            'ana3': "Ana! 🌺 Words can't fully express how much your presence and our friendship mean to me. You are a truly wonderful soul, and your vibrant personality brings genuine happiness whenever you're around. Thank you for simply being you. Sending you the warmest wishes, and I hope your future is just as brilliant, fun, and beautiful as your heart is. Keep glowing always! 🥳✨<span class='from-umar'>— From Umar ❤️</span>"
+        };
+
+        function checkKey() {
+            const key = document.getElementById('secretKey').value.trim().toLowerCase();
+            const errorMsg = document.getElementById('errorMsg');
+            
+            if (messages[key]) {
+                errorMsg.style.display = 'none';
+                document.getElementById('finalMessage').innerHTML = messages[key];
+                nextLevel(3, 4);
+            } else {
+                errorMsg.style.display = 'block';
+                // Shake animation for error
+                const inputGroup = document.querySelector('.input-group');
+                inputGroup.style.transform = 'translateX(-10px)';
+                setTimeout(() => inputGroup.style.transform = 'translateX(10px)', 100);
+                setTimeout(() => inputGroup.style.transform = 'translateX(-10px)', 200);
+                setTimeout(() => inputGroup.style.transform = 'translateX(0)', 300);
+            }
+        }
+    </script>
+</body>
+</html>
